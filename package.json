@@ -1,0 +1,57 @@
+{
+  "name": "gh-why",
+  "version": "0.1.0",
+  "description": "Explain failed GitHub Actions runs and reproduce the failing step locally without Docker",
+  "type": "module",
+  "license": "MIT",
+  "author": "Vansh Pathak <hydravansh24@gmail.com>",
+  "homepage": "https://github.com/Vansh-Pathak-24/gh-why#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vansh-Pathak-24/gh-why.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Vansh-Pathak-24/gh-why/issues"
+  },
+  "keywords": [
+    "github-actions",
+    "ci",
+    "cli",
+    "debugging",
+    "developer-tools",
+    "github"
+  ],
+  "bin": {
+    "gh-why": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.7"
+  }
+}
