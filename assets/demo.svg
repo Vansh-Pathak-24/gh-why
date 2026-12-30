@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="456" viewBox="0 0 840 456" role="img" aria-label="gh-why terminal demo showing GitHub Actions failure diagnosis and local repro command">
+  <style>
+    .bg { fill: #0d1117; }
+    .frame { fill: #0d1117; stroke: #30363d; stroke-width: 1; }
+    .titlebar { fill: #161b22; }
+    .divider { stroke: #30363d; stroke-width: 1; }
+    .title { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; white-space: pre; }
+    .fg { fill: #e6edf3; }
+    .dim { fill: #7d8590; }
+    .red { fill: #ff7b72; }
+    .green { fill: #3fb950; }
+    .yellow { fill: #d29922; }
+    .cyan { fill: #79c0ff; }
+    .bold { font-weight: 700; }
+
+    .typed {
+      opacity: 0;
+      animation: fadein 0.08s linear forwards;
+    }
+    .c1 { animation-delay: 0.3s; }
+    .c2 { animation-delay: 0.42s; }
+    .c3 { animation-delay: 0.54s; }
+    .c4 { animation-delay: 0.64s; }
+    .c5 { animation-delay: 0.74s; }
+    .c6 { animation-delay: 0.84s; }
+    .c7 { animation-delay: 0.94s; }
+    .c8 { animation-delay: 1.04s; }
+    .c9 { animation-delay: 1.14s; }
+    .c10 { animation-delay: 1.24s; }
+
+    .cursor {
+      fill: #3fb950;
+      animation: blink 0.9s step-end infinite, hidecursor 0.1s linear 1.55s forwards;
+    }
+    .block {
+      opacity: 0;
+      animation: reveal 0.35s ease-out forwards;
+    }
+    .b1 { animation-delay: 1.7s; }
+    .b2 { animation-delay: 2.3s; }
+    .b3 { animation-delay: 2.9s; }
+    .b4 { animation-delay: 3.5s; }
+
+    @keyframes fadein {
+      to { opacity: 1; }
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes hidecursor {
+      to { opacity: 0; }
+    }
+  </style>
+
+  <rect class="frame" x="0.5" y="0.5" width="839" height="455" rx="10" ry="10"/>
+  <path class="titlebar" d="M 10.5 1 H 829.5 A 9.5 9.5 0 0 1 839 10.5 V 38 H 1 V 10.5 A 9.5 9.5 0 0 1 10.5 1 Z"/>
+  <line class="divider" x1="1" y1="38" x2="839" y2="38"/>
+
+  <circle cx="22" cy="19.5" r="5.5" fill="#ff5f56"/>
+  <circle cx="40" cy="19.5" r="5.5" fill="#ffbd2e"/>
+  <circle cx="58" cy="19.5" r="5.5" fill="#27c93f"/>
+  <text class="title" x="420" y="23.5" text-anchor="middle">gh-why — zsh</text>
+
+  <text class="mono" x="26" y="70">
+    <tspan class="green bold">$</tspan>
+    <tspan class="fg"> </tspan>
+    <tspan class="fg typed c1">n</tspan><tspan class="fg typed c2">p</tspan><tspan class="fg typed c3">x</tspan><tspan class="fg typed c4"> </tspan><tspan class="fg typed c5">g</tspan><tspan class="fg typed c6">h</tspan><tspan class="fg typed c7">-</tspan><tspan class="fg typed c8">w</tspan><tspan class="fg typed c9">h</tspan><tspan class="fg typed c10">y</tspan>
+  </text>
+  <rect class="cursor" x="122" y="57" width="7.5" height="15" rx="1"/>
+
+  <g class="block b1">
+    <text class="mono" x="26" y="106">
+      <tspan class="fg bold">acme/api</tspan><tspan class="dim"> #42 </tspan><tspan class="red bold">FAILED</tspan>
+    </text>
+    <text class="mono" x="26" y="128"><tspan class="dim">Run:  </tspan><tspan class="fg">CI (feat/parser @ a1b2c3d)</tspan></text>
+    <text class="mono" x="26" y="148"><tspan class="dim">Job:  </tspan><tspan class="fg">test (ubuntu-latest, 20)</tspan></text>
+    <text class="mono" x="26" y="168"><tspan class="dim">Step: </tspan><tspan class="fg">Run unit tests (exit 2)</tspan></text>
+    <text class="mono" x="26" y="188"><tspan class="dim">Link: </tspan><tspan class="cyan">https://github.com/acme/api/actions/runs/52999729165/job/164102635810</tspan></text>
+  </g>
+
+  <g class="block b2">
+    <text class="mono fg bold" x="26" y="226">Why it failed [typescript]</text>
+    <text class="mono" x="26" y="248">
+      <tspan class="red">  x </tspan><tspan class="fg">src/parser.ts(42,9): error TS2322: Type 'string' is not assignable to 'number'.</tspan>
+    </text>
+    <text class="mono" x="26" y="270">
+      <tspan class="cyan">  -&gt; </tspan><tspan class="fg">Run `npx tsc --noEmit` locally to reproduce the exact type errors.</tspan>
+    </text>
+  </g>
+
+  <g class="block b3">
+    <text class="mono fg bold" x="26" y="308">CI vs local differences</text>
+    <text class="mono" x="26" y="330">
+      <tspan class="red">  [high]</tspan><tspan class="fg"> node version: ci=20 local=22.12.0</tspan>
+    </text>
+    <text class="mono dim" x="26" y="350">         Major node version mismatch between CI and local machine.</text>
+  </g>
+
+  <g class="block b4">
+    <text class="mono fg bold" x="26" y="388">Reproduce locally</text>
+    <text class="mono" x="26" y="410"><tspan class="green">  $ </tspan><tspan class="fg">export NODE_ENV=test</tspan></text>
+    <text class="mono" x="26" y="430"><tspan class="green">  $ </tspan><tspan class="fg">npm test</tspan></text>
+  </g>
+</svg>
