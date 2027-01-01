@@ -72,7 +72,8 @@ const MATCHERS: PatternMatcher[] = [
       /^E\s+(?:AssertionError|TypeError|ValueError|ImportError|ModuleNotFoundError|AttributeError|RuntimeError|KeyError)/,
       /^ModuleNotFoundError:/,
       /={3,}\s*FAILURES\s*={3,}/,
-      /pytest.*error/i
+      /pytest.*error/i,
+      /cibuildwheel:.*(?:pytest|failed with code)/i
     ],
     hints: [
       "Run only the failing test node ID with `pytest <path::test_name> -vv` to debug faster."
@@ -107,7 +108,8 @@ const MATCHERS: PatternMatcher[] = [
       /BUILD FAILURE\b/,
       /FAILURE:\s+Build failed with an exception/,
       /Execution failed for task\b/,
-      /Compilation failure\b/
+      /Compilation failure\b/,
+      /worker-\d+-\d+\s+FAILED:/i
     ],
     hints: [
       "Verify your local JDK version matches the workflow and re-run with `--stacktrace` (Gradle) or `-e` (Maven) if needed."
@@ -122,7 +124,9 @@ const MATCHERS: PatternMatcher[] = [
       /Cannot find module\b/,
       /×\s+.+/,
       /Test Files\s+\d+\s+failed/,
-      /Tests:\s+\d+\s+failed/
+      /Tests:\s+\d+\s+failed/,
+      /Error:\s+expect\([^)]*\)/,
+      /Error:\s+page\.evaluate:/i
     ],
     hints: [
       "Compare your Node.js version and lockfile state (`npm ci` / `pnpm install --frozen-lockfile`) against CI."
@@ -136,10 +140,27 @@ const MATCHERS: PatternMatcher[] = [
       /ruff\s+check|ruff\s+format/i,
       /flake8|mypy\b/i,
       /would reformat\b/i,
-      /Formatting differences found/i
+      /Formatting differences found/i,
+      /PHP Fatal error:/i,
+      /fatal: ambiguous argument/i
     ],
     hints: [
       "Run the linter/formatter check locally (or its auto-fix flag) before pushing."
+    ]
+  },
+  {
+    category: "pr-policy",
+    patterns: [
+      /PR quality checks? failed/i,
+      /PR title\s+'.*'\s+is invalid/i,
+      /DCO\s+check|Signed-off-by|missing\s+DCO/i,
+      /REUSE Compliance|SPDX-License-Identifier/i,
+      /has status '.*'\.\s*Expected/i,
+      /commit message.*invalid|conventional commit/i,
+      /changelog.*(?:missing|required|newsfragment)/i
+    ],
+    hints: [
+      "This is a PR metadata or compliance check (title format, DCO sign-off, license headers, or PR description) rather than a code failure."
     ]
   }
 ];
@@ -151,6 +172,11 @@ const NOISE_PATTERNS: RegExp[] = [
   /^##\[group\]/,
   /^##\[endgroup\]/,
   /^##\[command\]/,
+  /^##\[start-action\b/,
+  /^##\[end-action\b/,
+  /^\[command\]/,
+  /^http\.https:\/\/github\.com\/\.extraheader/,
+  /^Removing includeIf entries/,
   /^Post job cleanup/i,
   /^Cleaning up orphan processes/i,
   /^Download action repository/i,
@@ -211,7 +237,8 @@ function findFailingSection(sections: LogSection[], failingStepName: string): Lo
 
   for (let i = sections.length - 1; i >= 0; i--) {
     const section = sections[i];
-    if (section.lines.some((line) => isErrorAnnotation(line) && EXIT_CODE_PATTERN.test(line))) {
+    const isCleanup = /^post\s+|complete job|stop containers/i.test(section.title);
+    if (!isCleanup && section.lines.some((line) => isErrorAnnotation(line) && EXIT_CODE_PATTERN.test(line))) {
       return section;
     }
   }
@@ -229,14 +256,16 @@ function findFailingSection(sections: LogSection[], failingStepName: string): Lo
 
   for (let i = sections.length - 1; i >= 0; i--) {
     const section = sections[i];
-    const isCleanup = /post\s+|complete job/i.test(section.title);
+    const isCleanup = /^post\s+|complete job|stop containers/i.test(section.title);
     if (!isCleanup && section.lines.some((line) => isErrorAnnotation(line))) {
       return section;
     }
   }
 
-  const allLines = sections.flatMap((section) => section.lines);
-  return { title: failingStepName, lines: allLines };
+  const allLines = sections
+    .filter((section) => !/^post\s+|complete job|stop containers/i.test(section.title))
+    .flatMap((section) => section.lines);
+  return { title: failingStepName, lines: allLines.length > 0 ? allLines : sections.flatMap((s) => s.lines) };
 }
 
 function filterNoise(lines: string[]): string[] {
