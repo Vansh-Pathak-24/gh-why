@@ -9,7 +9,7 @@ import { buildReproPlan, executeRepro } from "./repro.js";
 import type { CliOptions, MatchedJobContext, WhyReport, WorkflowJob, WorkflowRun } from "./types.js";
 import { matchJobContext, parseWorkflowYaml } from "./workflow.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 
 function selectFailedJob(jobs: WorkflowJob[], jobId?: number, jobFilter?: string): { job: WorkflowJob; warning?: string } {
   if (jobId !== undefined) {
