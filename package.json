@@ -1,6 +1,6 @@
 {
   "name": "gh-why",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Explain failed GitHub Actions runs and reproduce the failing step locally without Docker",
   "type": "module",
   "license": "MIT",
@@ -22,7 +22,7 @@
     "github"
   ],
   "bin": {
-    "gh-why": "./dist/index.js"
+    "gh-why": "dist/index.js"
   },
   "exports": {
     ".": {
