@@ -157,4 +157,46 @@ describe("analyzeJobLogs", () => {
     expect(diagnosis.exitCode).toBe(2);
     expect(diagnosis.rootCauseLines[0]).toContain("error TS2345:");
   });
+
+  it("strips post-job git cleanup and end-action marker noise", () => {
+    const log = [
+      "2026-12-29T10:00:00Z ##[group]Run checks",
+      "2026-12-29T10:00:00Z ##[endgroup]",
+      "2026-12-29T10:00:01Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader",
+      "2026-12-29T10:00:01Z http.https://github.com/.extraheader",
+      "2026-12-29T10:00:01Z Removing includeIf entries pointing to credentials config files",
+      "2026-12-29T10:00:02Z ##[end-action id=__demo.__run;outcome=failure;conclusion=failure;duration_ms=500]",
+      "2026-12-29T10:00:02Z Error: expect(received).toBe(expected)",
+      "2026-12-29T10:00:02Z ##[error]Process completed with exit code 1."
+    ].join("\n");
+
+    const diagnosis = analyzeJobLogs(log, makeJob("Run checks"));
+    expect(diagnosis.category).toBe("node-test");
+    expect(diagnosis.rootCauseLines[0]).toContain("expect(received)");
+  });
+
+  it("classifies PR policy and metadata check failures", () => {
+    const log = [
+      "2026-12-29T10:00:00Z ##[group]Verify Title Format",
+      "2026-12-29T10:00:00Z ##[endgroup]",
+      "2026-12-29T10:00:01Z PR title 'FINERACT-3834 :bad spacing' is invalid.",
+      "2026-12-29T10:00:01Z ##[error]Process completed with exit code 1."
+    ].join("\n");
+
+    const diagnosis = analyzeJobLogs(log, makeJob("Verify Title Format"));
+    expect(diagnosis.category).toBe("pr-policy");
+    expect(diagnosis.exitCode).toBe(1);
+  });
+
+  it("classifies cibuildwheel pytest failures as python-pytest", () => {
+    const log = [
+      "2026-12-29T10:00:00Z ##[group]Build wheels",
+      "2026-12-29T10:00:00Z ##[endgroup]",
+      "2026-12-29T10:00:05Z cibuildwheel: Command python -m pytest -vra --pyargs scipy failed with code 1.",
+      "2026-12-29T10:00:05Z ##[error]Process completed with exit code 1."
+    ].join("\n");
+
+    const diagnosis = analyzeJobLogs(log, makeJob("Build wheels"));
+    expect(diagnosis.category).toBe("python-pytest");
+  });
 });
