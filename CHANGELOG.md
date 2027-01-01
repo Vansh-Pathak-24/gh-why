@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 - 2027-01-01
+
+- Added `eval/run-eval.mjs` and evaluated `gh-why` on 200 real failed GitHub Actions runs across 15 public repos (results in `BENCHMARK.md`).
+- Filtered GitHub Actions post-job cleanup and marker noise (`[command]`, `http.extraheader`, `Removing includeIf entries`, `##[end-action]`) out of root-cause lines.
+- Added `pr-policy` classification for PR title, DCO sign-off, REUSE/SPDX compliance, changelog, and status checks.
+- Expanded matchers for Playwright/Jest (`Error: expect(...)`, `Error: page.evaluate:`), `cibuildwheel` pytest failures, sharded Java `worker-N-M FAILED:` output, and PHP fatal errors.
+- Specific classification rate improved from `52.5%` (105/200) to `64.0%` (128/200).
+- Normalized `package.json` `bin` path to `dist/index.js` to remove the npm publish warning.
+
 ## 0.1.0 - 2026-12-31
 
 - Initial release of `gh-why`.
