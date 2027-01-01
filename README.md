@@ -139,6 +139,16 @@ Public repos work without auth within GitHub's anonymous rate limits. Private re
 
 When checking secrets referenced in workflow YAML, `gh-why` only checks whether the key name exists in `process.env`, `.env`, or `.env.local`. It never reads or prints secret values.
 
+## Measured on 200 real failed CI runs
+
+Tested against 200 real failed GitHub Actions runs across 15 public repos (`scipy`, `astropy`, `apache/fineract`, `fossasia/visdom`, `accordproject/apap`, `vitejs/vite`, `BurntSushi/ripgrep`, `colinhacks/zod`, and more):
+
+- Specific failure classification improved from **52.5% (105/200)** → **64.0% (128/200)** after fixing the top failure modes found in the baseline run.
+- Exit codes extracted on **83.5% (167/200)** of runs.
+- Non-empty root-cause lines surfaced on **100% (200/200)** of runs.
+
+Full breakdown, methodology, and where it still falls back to `generic`: [BENCHMARK.md](BENCHMARK.md).
+
 ## Development
 
 ```bash
