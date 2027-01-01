@@ -1,0 +1,434 @@
+{
+  "generatedAt": "2027-01-01T10:18:26.522Z",
+  "total": 200,
+  "specificCount": 128,
+  "specificRate": 64,
+  "genericCount": 72,
+  "genericRate": 36,
+  "withExitCode": 167,
+  "exitCodeRate": 83.5,
+  "nonEmptyRootCause": 200,
+  "rootCauseRate": 100,
+  "byCategory": {
+    "python-pytest": 43,
+    "lint-format": 5,
+    "node-test": 16,
+    "pr-policy": 12,
+    "permission-auth": 24,
+    "generic": 72,
+    "oom-timeout": 13,
+    "java-build": 6,
+    "typescript": 2,
+    "rust-cargo": 7
+  },
+  "genericByStep": {
+    "build": 3,
+    "python/test-build": 1,
+    "other": 25,
+    "java/gradle-maven": 2,
+    "lint/check": 15,
+    "tests": 9,
+    "automation/meta": 11,
+    "install/setup": 5,
+    "rust/cargo": 1
+  },
+  "byRepo": {
+    "fossasia/visdom": {
+      "total": 18,
+      "specific": 18,
+      "generic": 0
+    },
+    "accordproject/apap": {
+      "total": 18,
+      "specific": 18,
+      "generic": 0
+    },
+    "scipy/scipy": {
+      "total": 12,
+      "specific": 11,
+      "generic": 1
+    },
+    "astropy/astropy": {
+      "total": 13,
+      "specific": 11,
+      "generic": 2
+    },
+    "apache/fineract": {
+      "total": 18,
+      "specific": 14,
+      "generic": 4
+    },
+    "fossology/fossology": {
+      "total": 9,
+      "specific": 7,
+      "generic": 2
+    },
+    "processing/p5.js": {
+      "total": 13,
+      "specific": 5,
+      "generic": 8
+    },
+    "AOSSIE-Org/SkillBot": {
+      "total": 18,
+      "specific": 3,
+      "generic": 15
+    },
+    "AOSSIE-Org/Gitcord-GithubDiscordBot": {
+      "total": 15,
+      "specific": 15,
+      "generic": 0
+    },
+    "mesa/mesa": {
+      "total": 14,
+      "specific": 12,
+      "generic": 2
+    },
+    "vitejs/vite": {
+      "total": 18,
+      "specific": 7,
+      "generic": 11
+    },
+    "BurntSushi/ripgrep": {
+      "total": 18,
+      "specific": 7,
+      "generic": 11
+    },
+    "cli/cli": {
+      "total": 1,
+      "specific": 0,
+      "generic": 1
+    },
+    "colinhacks/zod": {
+      "total": 14,
+      "specific": 0,
+      "generic": 14
+    },
+    "astral-sh/ruff": {
+      "total": 1,
+      "specific": 0,
+      "generic": 1
+    }
+  },
+  "genericSamples": [
+    {
+      "repo": "scipy/scipy",
+      "jobId": 164403547190,
+      "step": "Build wheels",
+      "bucket": "build",
+      "exitCode": 1,
+      "lead": "file:D:/a/scipy/scipy/.git/modules/subprojects/boost_math/math/config\tremote.origin.url"
+    },
+    {
+      "repo": "astropy/astropy",
+      "jobId": 163767057755,
+      "step": "Run cibuildwheel",
+      "bucket": "build",
+      "exitCode": 1,
+      "lead": "git version 2.56.1.windows.2"
+    },
+    {
+      "repo": "astropy/astropy",
+      "jobId": 163404507867,
+      "step": "Run scientific-python/action-towncrier-changelog@f9c7df9a9f8b55cb0c12d94d14b281e9bcd101c0",
+      "bucket": "python/test-build",
+      "exitCode": null,
+      "lead": "git version 2.56.1"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 164401918564,
+      "step": "Run Dependabot",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "updater | 2027/01/01 04:54:27 INFO <job_1844431816> Job definition: {\"job\":{\"command\":\"version\",\"allowed-updates\":[{\"dependency-type\":\"direc"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 164462408363,
+      "step": "Run Gradle Task",
+      "bucket": "java/gradle-maven",
+      "exitCode": 1,
+      "lead": "Some tests failed in this job"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 163430870908,
+      "step": "Verify signatures",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "git version 2.56.1"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 163411194879,
+      "step": "Run Gradle Task",
+      "bucket": "java/gradle-maven",
+      "exitCode": 1,
+      "lead": "Some tests failed in this job"
+    },
+    {
+      "repo": "fossology/fossology",
+      "jobId": 163871750118,
+      "step": "DCO Check",
+      "bucket": "lint/check",
+      "exitCode": 1,
+      "lead": "eb43b2ba50475741c34173cba8978576cdf53d3a"
+    },
+    {
+      "repo": "fossology/fossology",
+      "jobId": 163735488455,
+      "step": "DCO Check",
+      "bucket": "lint/check",
+      "exitCode": 1,
+      "lead": "4948852a9bc9aab9fda5e3166e628caf2685037c"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 163352428917,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "git version 2.56.1"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 162751391097,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "git version 2.56.1"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 162461879715,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "Adding repository directory to the temporary git global config as a safe directory"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 162015490450,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "git version 2.56.1"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 161783443023,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "git version 2.56.1"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 161193066666,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "Adding repository directory to the temporary git global config as a safe directory"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 160712882747,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "Adding repository directory to the temporary git global config as a safe directory"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 160697533216,
+      "step": "Use Node.js 22.x",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "Attempting to download 22.x..."
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 164302488424,
+      "step": "actions-template-sync",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "error: failed to push some refs to 'https://github.com/AOSSIE-Org/SkillBot'"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163261160764,
+      "step": "Run Release Drafter",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "##[warning]Use of deprecated 'categories[*].label' or 'categories[*].labels' field detected on category \"🐳 Docker\". Please migrate. This fi"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163261161314,
+      "step": "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "Creating Pages deployment failed"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163261160232,
+      "step": "Run Release Drafter",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "##[warning]Use of deprecated 'categories[*].label' or 'categories[*].labels' field detected on category \"🐳 Docker\". Please migrate. This fi"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163248073359,
+      "step": "Run Release Drafter",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "##[warning]Use of deprecated 'categories[*].label' or 'categories[*].labels' field detected on category \"🐳 Docker\". Please migrate. This fi"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163248073587,
+      "step": "Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "Creating Pages deployment failed"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163248066741,
+      "step": "Run Release Drafter",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "##[warning]Use of deprecated 'categories[*].label' or 'categories[*].labels' field detected on category \"🐳 Docker\". Please migrate. This fi"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163245854533,
+      "step": "Run Release Drafter",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "##[warning]Use of deprecated 'categories[*].label' or 'categories[*].labels' field detected on category \"🐳 Docker\". Please migrate. This fi"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163245540121,
+      "step": "Run Dependency Review",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "Forbidden - https://docs.github.com/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163241796855,
+      "step": "Run Dependency Review",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "Forbidden - https://docs.github.com/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163239616670,
+      "step": "Run Dependency Review",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "Forbidden - https://docs.github.com/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163240792586,
+      "step": "Install it and use it",
+      "bucket": "install/setup",
+      "exitCode": 127,
+      "lead": "/__w/_temp/f0839db3-774a-40bc-bea3-4a889722f5d5: line 1: sh: command not found"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163233503092,
+      "step": "Run Dependency Review",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "Forbidden - https://docs.github.com/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163234850208,
+      "step": "Install it and use it",
+      "bucket": "install/setup",
+      "exitCode": 1,
+      "lead": "Failed to load vulkan: Cannot load library vulkan: vulkan: cannot open shared object file: No such file or directory"
+    },
+    {
+      "repo": "AOSSIE-Org/SkillBot",
+      "jobId": 163084182604,
+      "step": "Run Release Drafter",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "##[warning]Use of deprecated 'categories[*].label' or 'categories[*].labels' field detected on category \"🐳 Docker\". Please migrate. This fi"
+    },
+    {
+      "repo": "mesa/mesa",
+      "jobId": 161731708755,
+      "step": "Resolve PR number",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "Expected one open pull request for EwoutH:benchmarks-fewer-runs, found 0."
+    },
+    {
+      "repo": "mesa/mesa",
+      "jobId": 161684789068,
+      "step": "Resolve PR number",
+      "bucket": "automation/meta",
+      "exitCode": null,
+      "lead": "Expected one open pull request for EwoutH:reset-logger-before-tests, found 0."
+    },
+    {
+      "repo": "vitejs/vite",
+      "jobId": 164149332366,
+      "step": "Run Dependabot",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "updater | 2026/12/31 18:05:12 INFO <job_1842647206> Job definition: {\"job\":{\"command\":\"security\",\"allowed-updates\":[{\"dependency-type\":\"dire"
+    },
+    {
+      "repo": "vitejs/vite",
+      "jobId": 164133563107,
+      "step": "Run Dependabot",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "updater | 2026/12/31 17:31:52 INFO <job_1842564250> Job definition: {\"job\":{\"command\":\"security\",\"allowed-updates\":[{\"dependency-type\":\"dire"
+    },
+    {
+      "repo": "vitejs/vite",
+      "jobId": 164091230451,
+      "step": "Run Dependabot",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "updater | 2026/12/31 16:06:57 INFO <job_1842333732> Job definition: {\"job\":{\"command\":\"security\",\"allowed-updates\":[{\"dependency-type\":\"dire"
+    },
+    {
+      "repo": "vitejs/vite",
+      "jobId": 163995978555,
+      "step": "Test build",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯"
+    },
+    {
+      "repo": "vitejs/vite",
+      "jobId": 163734843677,
+      "step": "Check formatting",
+      "bucket": "lint/check",
+      "exitCode": 1,
+      "lead": "test.runIf(isServe)('unhandled error', async () => {"
+    },
+    {
+      "repo": "vitejs/vite",
+      "jobId": 163667556453,
+      "step": "Install pnpm and node 26",
+      "bucket": "install/setup",
+      "exitCode": null,
+      "lead": "git version 2.56.1"
+    }
+  ]
+}
