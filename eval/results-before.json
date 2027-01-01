@@ -1,0 +1,433 @@
+{
+  "generatedAt": "2027-01-01T10:17:53.102Z",
+  "total": 200,
+  "specificCount": 105,
+  "specificRate": 52.5,
+  "genericCount": 95,
+  "genericRate": 47.5,
+  "withExitCode": 167,
+  "exitCodeRate": 83.5,
+  "nonEmptyRootCause": 200,
+  "rootCauseRate": 100,
+  "byCategory": {
+    "python-pytest": 40,
+    "lint-format": 3,
+    "generic": 95,
+    "node-test": 14,
+    "permission-auth": 24,
+    "oom-timeout": 13,
+    "java-build": 2,
+    "typescript": 2,
+    "rust-cargo": 7
+  },
+  "genericByStep": {
+    "tests": 15,
+    "other": 32,
+    "build": 6,
+    "lint/check": 22,
+    "python/test-build": 1,
+    "java/gradle-maven": 2,
+    "automation/meta": 11,
+    "install/setup": 5,
+    "rust/cargo": 1
+  },
+  "byRepo": {
+    "fossasia/visdom": {
+      "total": 18,
+      "specific": 9,
+      "generic": 9
+    },
+    "accordproject/apap": {
+      "total": 18,
+      "specific": 18,
+      "generic": 0
+    },
+    "scipy/scipy": {
+      "total": 12,
+      "specific": 9,
+      "generic": 3
+    },
+    "astropy/astropy": {
+      "total": 13,
+      "specific": 9,
+      "generic": 4
+    },
+    "apache/fineract": {
+      "total": 18,
+      "specific": 9,
+      "generic": 9
+    },
+    "fossology/fossology": {
+      "total": 9,
+      "specific": 2,
+      "generic": 7
+    },
+    "processing/p5.js": {
+      "total": 13,
+      "specific": 5,
+      "generic": 8
+    },
+    "AOSSIE-Org/SkillBot": {
+      "total": 18,
+      "specific": 3,
+      "generic": 15
+    },
+    "AOSSIE-Org/Gitcord-GithubDiscordBot": {
+      "total": 15,
+      "specific": 15,
+      "generic": 0
+    },
+    "mesa/mesa": {
+      "total": 14,
+      "specific": 12,
+      "generic": 2
+    },
+    "vitejs/vite": {
+      "total": 18,
+      "specific": 7,
+      "generic": 11
+    },
+    "BurntSushi/ripgrep": {
+      "total": 18,
+      "specific": 7,
+      "generic": 11
+    },
+    "cli/cli": {
+      "total": 1,
+      "specific": 0,
+      "generic": 1
+    },
+    "colinhacks/zod": {
+      "total": 14,
+      "specific": 0,
+      "generic": 14
+    },
+    "astral-sh/ruff": {
+      "total": 1,
+      "specific": 0,
+      "generic": 1
+    }
+  },
+  "genericSamples": [
+    {
+      "repo": "fossasia/visdom",
+      "jobId": 164459911717,
+      "step": "Run Playwright tests",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'innerHTML')"
+    },
+    {
+      "repo": "fossasia/visdom",
+      "jobId": 164459846581,
+      "step": "Run Playwright tests with polling",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'innerHTML')"
+    },
+    {
+      "repo": "fossasia/visdom",
+      "jobId": 164423084541,
+      "step": "Fail if incomplete",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "PR quality checks failed. See the automated comment on the PR for details."
+    },
+    {
+      "repo": "fossasia/visdom",
+      "jobId": 164422891323,
+      "step": "Fail if incomplete",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "PR quality checks failed. See the automated comment on the PR for details."
+    },
+    {
+      "repo": "fossasia/visdom",
+      "jobId": 164422626188,
+      "step": "Fail if incomplete",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "PR quality checks failed. See the automated comment on the PR for details."
+    },
+    {
+      "repo": "fossasia/visdom",
+      "jobId": 164422266372,
+      "step": "Fail if incomplete",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "PR quality checks failed. See the automated comment on the PR for details."
+    },
+    {
+      "repo": "fossasia/visdom",
+      "jobId": 164202921319,
+      "step": "Fail if incomplete",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "PR quality checks failed. See the automated comment on the PR for details."
+    },
+    {
+      "repo": "fossasia/visdom",
+      "jobId": 164201325802,
+      "step": "Fail if incomplete",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "PR quality checks failed. See the automated comment on the PR for details."
+    },
+    {
+      "repo": "fossasia/visdom",
+      "jobId": 164189042387,
+      "step": "Run Playwright tests",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "Error: expect(received).toBe(expected) // Object.is equality"
+    },
+    {
+      "repo": "scipy/scipy",
+      "jobId": 164403574310,
+      "step": "Run pypa/cibuildwheel@b9e566a2b284570af229f6c2a33673410d0389a3",
+      "bucket": "build",
+      "exitCode": 1,
+      "lead": "cibuildwheel: Command python -m pytest -vra --pyargs scipy -m 'not slow' failed with code 1."
+    },
+    {
+      "repo": "scipy/scipy",
+      "jobId": 164403547190,
+      "step": "Build wheels",
+      "bucket": "build",
+      "exitCode": 1,
+      "lead": "##[end-action id=__pypa_cibuildwheel.__run_2;outcome=failure;conclusion=failure;duration_ms=1371644]"
+    },
+    {
+      "repo": "scipy/scipy",
+      "jobId": 164156400979,
+      "step": "Spin Lint",
+      "bucket": "lint/check",
+      "exitCode": 1,
+      "lead": "fatal: ambiguous argument 'origin/': unknown revision or path not in the working tree."
+    },
+    {
+      "repo": "astropy/astropy",
+      "jobId": 164386230194,
+      "step": "Run cibuildwheel",
+      "bucket": "build",
+      "exitCode": 1,
+      "lead": "cibuildwheel: Command ['C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\cibw-run-_55_pvp9\\\\cp312-win32\\\\build\\\\venv\\\\Scripts\\\\python.EXE', '-m"
+    },
+    {
+      "repo": "astropy/astropy",
+      "jobId": 163767057755,
+      "step": "Run cibuildwheel",
+      "bucket": "build",
+      "exitCode": 1,
+      "lead": "##[end-action id=__pypa_cibuildwheel.__run_2;outcome=failure;conclusion=failure;duration_ms=58134]"
+    },
+    {
+      "repo": "astropy/astropy",
+      "jobId": 163561083193,
+      "step": "Run cibuildwheel",
+      "bucket": "build",
+      "exitCode": 1,
+      "lead": "cibuildwheel: Command ['C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\cibw-run-2o745h09\\\\cp312-win32\\\\build\\\\venv\\\\Scripts\\\\python.EXE', '-m"
+    },
+    {
+      "repo": "astropy/astropy",
+      "jobId": 163404507867,
+      "step": "Run scientific-python/action-towncrier-changelog@f9c7df9a9f8b55cb0c12d94d14b281e9bcd101c0",
+      "bucket": "python/test-build",
+      "exitCode": null,
+      "lead": "[command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 164401918564,
+      "step": "Run Dependabot",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "updater | 2027/01/01 04:54:27 INFO <job_1844431816> Job definition: {\"job\":{\"command\":\"version\",\"allowed-updates\":[{\"dependency-type\":\"direc"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 164447280839,
+      "step": "Verify Title Format",
+      "bucket": "lint/check",
+      "exitCode": 1,
+      "lead": "PR title 'FINERACT-3834 :Document PostgreSQL Credential Configuration for Local…' is invalid."
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 164462408363,
+      "step": "Run Gradle Task",
+      "bucket": "java/gradle-maven",
+      "exitCode": 1,
+      "lead": "Some tests failed in this job"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 164132096582,
+      "step": "Execute tests for shard 1",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "worker-2-03: Scenario: Verify Loan delinquency pause API - PAUSE action on non-active loan result an error                                  "
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 164463135083,
+      "step": "Execute tests for shard 2",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "[15s] worker-1-01 FAILED: LoanReAgingEqualAmortization-Part1"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 164077119679,
+      "step": "Execute tests for shard 2",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "[16s] worker-2-01 FAILED: LoanCapitalizedIncome-Part1"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 163430870908,
+      "step": "Verify signatures",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "[command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 163411194879,
+      "step": "Run Gradle Task",
+      "bucket": "java/gradle-maven",
+      "exitCode": 1,
+      "lead": "Some tests failed in this job"
+    },
+    {
+      "repo": "apache/fineract",
+      "jobId": 163366202428,
+      "step": "Verify Jira Story Status",
+      "bucket": "other",
+      "exitCode": 1,
+      "lead": "FINERACT-2421 has status 'Resolved'. Expected 'Open' or 'In Progress': https://issues.apache.org/jira/browse/FINERACT-2421"
+    },
+    {
+      "repo": "fossology/fossology",
+      "jobId": 164150540310,
+      "step": "Run Commit Lint",
+      "bucket": "lint/check",
+      "exitCode": null,
+      "lead": "http.https://github.com/.extraheader"
+    },
+    {
+      "repo": "fossology/fossology",
+      "jobId": 164127083915,
+      "step": "Run Commit Lint",
+      "bucket": "lint/check",
+      "exitCode": null,
+      "lead": "http.https://github.com/.extraheader"
+    },
+    {
+      "repo": "fossology/fossology",
+      "jobId": 163958643892,
+      "step": "REUSE Compliance Check",
+      "bucket": "lint/check",
+      "exitCode": null,
+      "lead": "'Digia-Qt-LGPL-exception-1.1' found in:"
+    },
+    {
+      "repo": "fossology/fossology",
+      "jobId": 163929731446,
+      "step": "Syntax Check",
+      "bucket": "lint/check",
+      "exitCode": 1,
+      "lead": "PHP Fatal error:  Cannot redefine class constant Fossology\\Lib\\Dao\\UploadDao::REUSE_BULK in ./lib/php/Dao/UploadDao.php on line 36"
+    },
+    {
+      "repo": "fossology/fossology",
+      "jobId": 163871750118,
+      "step": "DCO Check",
+      "bucket": "lint/check",
+      "exitCode": 1,
+      "lead": "##[end-action id=__christophebedard_dco-check.__run;outcome=failure;conclusion=failure;duration_ms=547]"
+    },
+    {
+      "repo": "fossology/fossology",
+      "jobId": 163735488455,
+      "step": "DCO Check",
+      "bucket": "lint/check",
+      "exitCode": 1,
+      "lead": "##[end-action id=__christophebedard_dco-check.__run;outcome=failure;conclusion=failure;duration_ms=843]"
+    },
+    {
+      "repo": "fossology/fossology",
+      "jobId": 163735399249,
+      "step": "Run Commit Lint",
+      "bucket": "lint/check",
+      "exitCode": null,
+      "lead": "http.https://github.com/.extraheader"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 163352428917,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "[command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 162751391097,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "[command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 162461879715,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "Removing includeIf entries pointing to credentials config files"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 162015490450,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "[command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 161783443023,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "[command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 161193066666,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "Removing includeIf entries pointing to credentials config files"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 160712882747,
+      "step": "fail job if tests failed",
+      "bucket": "tests",
+      "exitCode": 1,
+      "lead": "Removing includeIf entries pointing to credentials config files"
+    },
+    {
+      "repo": "processing/p5.js",
+      "jobId": 160697533216,
+      "step": "Use Node.js 22.x",
+      "bucket": "other",
+      "exitCode": null,
+      "lead": "Attempting to download 22.x..."
+    }
+  ]
+}
