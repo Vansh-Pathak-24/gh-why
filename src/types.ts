@@ -108,6 +108,7 @@ export type FailureCategory =
   | "rust-cargo"
   | "go-test"
   | "lint-format"
+  | "pr-policy"
   | "permission-auth"
   | "missing-env"
   | "oom-timeout"
